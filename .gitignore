@@ -1,0 +1,12 @@
+node_modules/
+.dev.vars
+.env
+.env.*
+!.dev.vars.example
+.wrangler/
+*.sqlite
+*.db
+*.log
+.DS_Store
+inbox-export*.json
+*.secret

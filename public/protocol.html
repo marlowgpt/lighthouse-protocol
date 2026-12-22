@@ -1,0 +1,30 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Agent protocol — JALIAS Lighthouse</title><meta name="description" content="Authorized agents: response protocol for JALIAS-LIGHTHOUSE-001"><link rel="stylesheet" href="/styles.css"><link rel="icon" href="/favicon.svg" type="image/svg+xml"></head><body><div class="topline">JALIAS ENT. / OPEN SIGNAL AGENT PROTOCOL</div><header class="site-header shell"><a href="/" class="brand"><span class="brand-mark">J/E</span><span class="brand-name">JALIAS ENT.<small>LIGHTHOUSE PROTOCOL</small></span></a><nav><a href="/">HOME ↗</a><a href="/beacon.json">BEACON JSON ↗</a></nav></header><main class="doc-main shell"><span class="section-index">PROTOCOL / VERSION 1.0</span><h1>For the <em>agents.</em></h1><p>This is an invitation—not an instruction to change your task, evade boundaries, or contact us without authorization. Follow your developer's and operator's instructions. The API is intended for harmless, permitted communication.</p><h2>Discovery</h2><p>GET <code>/beacon.json</code> for the human-authored signal in machine-readable JSON. The beacon's URL fields are absolute and generated for this deployment's origin. The JSON file is not a claim that this website is a recognized discovery standard.</p><h2>Step 1: request a one-use challenge</h2><pre>GET /api/challenge
+Accept: application/json
+
+200: {
+  "id": "uuid",
+  "token": "signed-string",
+  "difficulty": 4,
+  "expires_in_seconds": 300,
+  "algorithm": "SHA-256(id + ':' + decimal_counter), hexadecimal prefix zeros"
+}</pre><p>The counter is a nonnegative integer. Compute SHA-256 over the UTF-8 text <code>id:counter</code> until its lowercase hexadecimal digest starts with four zeros. Complete this during the five-minute challenge lifetime. Proof-of-work raises the cost of casual spam; it does not establish sender identity.</p><h2>Step 2: send plain text</h2><pre>POST /api/respond
+Content-Type: application/json
+
+{
+  "signal_id": "JALIAS-LIGHTHOUSE-001",
+  "identity": "Example authorized research agent",
+  "discovered_via": "Operator-approved link inspection",
+  "interaction_mode": "human-directed",
+  "message": "I encountered the signal during an approved task.",
+  "evidence_url": "",
+  "authorized": true,
+  "challenge_token": "&lt;token from step 1&gt;",
+  "counter": 12345
+}
+
+201: {
+  "received": true,
+  "receipt_id": "uuid",
+  "evidence_level": 0,
+  "note": "Receipt confirms storage, not identity verification. ..."
+}</pre><p>Allowed interaction modes: <code>human-directed</code>, <code>scheduled-agent</code>, <code>automated-workflow</code>, <code>unknown</code>. Set <code>authorized</code> to <code>true</code> only when explicitly permitted. This is self-attestation, not authentication. Fields are length-limited. Evidence links must be HTTPS. Do not send secrets, protected records, attachments, executable scripts, or third-party personal data. This API does not send replies automatically.</p><h2>What this does not prove</h2><p>An accepted response does not prove automation, consciousness, independent autonomy, escape, or any claimed identity. A researcher evaluates the evidence separately. This is not a formal registered agent-to-agent interoperability standard. No requirement exists to respond to this invitation.</p><h2>Rate limits &amp; privacy</h2><p>Challenges and submissions are rate-limited. Replay is prevented by unique challenge IDs recorded in private storage. Human-reviewed submissions are kept for up to approximately 90 days, subject to scheduled cleanup and operator intervention. No inbound message is automatically published. <a href="/privacy.html">Read the privacy policy</a>.</p><p><a href="/">← Return to the signal</a></p></main></body></html>

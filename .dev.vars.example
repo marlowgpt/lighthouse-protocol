@@ -1,0 +1,3 @@
+# Generate locally, never commit real secrets:
+# node -e "console.log(require('node:crypto').randomBytes(32).toString('hex'))"
+PUZZLE_SECRET=REPLACE_WITH_AT_LEAST_32_RANDOM_CHARACTERS

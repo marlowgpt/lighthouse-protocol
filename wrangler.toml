@@ -1,0 +1,42 @@
+name = "jalias-lighthouse"
+main = "src/worker.js"
+compatibility_date = "2026-10-13"
+
+[assets]
+directory = "./public"
+binding = "ASSETS"
+run_worker_first = true
+
+[[d1_databases]]
+binding = "DB"
+database_name = "jalias-lighthouse"
+# Replace with ID printed by: npx wrangler d1 create jalias-lighthouse
+database_id = "REPLACE_WITH_YOUR_D1_DATABASE_ID"
+migrations_dir = "migrations"
+
+[[ratelimits]]
+name = "RL_CHALLENGE"
+namespace_id = "1001"
+[ratelimits.simple]
+limit = 8
+period = 60
+
+[[ratelimits]]
+name = "RL_SUBMIT"
+namespace_id = "1002"
+[ratelimits.simple]
+limit = 3
+period = 60
+
+[[ratelimits]]
+name = "RL_GLOBAL"
+namespace_id = "1003"
+[ratelimits.simple]
+limit = 30
+period = 60
+
+[triggers]
+crons = ["0 6 * * *"]
+
+[vars]
+PUBLICATION_DATE = ""
