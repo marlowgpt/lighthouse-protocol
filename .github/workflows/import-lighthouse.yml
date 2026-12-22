@@ -1,0 +1,38 @@
+name: Import Lighthouse
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/import-lighthouse.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Import and verify project
+        run: |
+          set -e
+          archive=$(find . -maxdepth 1 -name 'JALIAS_Lighthouse_Protocol_v3.0.1_Launch_Candidate*.zip' -print -quit)
+          test -n "$archive"
+          printf '%s  %s\n' '11a7dc25efdf6b6427261ba2943083cde0db5d906229fd76eb172810ad94e885' "$archive" | sha256sum -c -
+          tmp=$(mktemp -d)
+          unzip -q "$archive" -d "$tmp"
+          src="$tmp/JALIAS_Lighthouse"
+          (cd "$src" && sha256sum -c MANIFEST.sha256)
+          rm -r "$src/.github"
+          cp -a "$src/." .
+          npm test
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add .
+          git commit -m "Import Lighthouse Protocol v3.0.1"
+          git push origin main
